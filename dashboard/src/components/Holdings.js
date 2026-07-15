@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { VerticalGraph } from "./VerticalGraph";
+import { API_URL, authHeader, logout } from "../utils/auth";
 
 // import { holdings } from "../data/data";
 
@@ -8,10 +9,19 @@ const Holdings = () => {
   const [allHoldings, setAllHoldings] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:3002/allHoldings").then((res) => {
-      // console.log(res.data);
-      setAllHoldings(res.data);
-    });
+    axios
+      .get(`${API_URL}/allHoldings`, { headers: authHeader() })
+      .then((res) => {
+        setAllHoldings(res.data);
+      })
+      .catch((err) => {
+  
+        if (err.response && err.response.status === 401) {
+          logout();
+        } else {
+          console.error("Failed to load holdings:", err);
+        }
+      });
   }, []);
 
   // const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];

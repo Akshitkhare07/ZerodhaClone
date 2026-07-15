@@ -1,9 +1,19 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { getUser, logout } from "../utils/auth";
 
 const Menu = () => {
   const [selectedMenu, setSelectedMenu] = useState(0);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
+
+  const user = getUser();
+  const displayName = user?.name || "User";
+  const initials = displayName
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
   const handleMenuClick = (index) => {
     setSelectedMenu(index);
@@ -90,9 +100,16 @@ const Menu = () => {
         </ul>
         <hr />
         <div className="profile" onClick={handleProfileClick}>
-          <div className="avatar">ZU</div>
-          <p className="username">USERID</p>
+          <div className="avatar">{initials || "U"}</div>
+          <p className="username">{displayName}</p>
         </div>
+        {isProfileDropdownOpen && (
+          <div className="profile-dropdown">
+            <p onClick={logout} style={{ cursor: "pointer" }}>
+              Logout
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

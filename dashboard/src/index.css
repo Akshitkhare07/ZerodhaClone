@@ -257,6 +257,7 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: relative;
 }
 
 .logo {
@@ -322,6 +323,27 @@ hr {
 .profile .username {
   font-size: 0.8rem;
   font-weight: 300;
+}
+
+.profile-dropdown {
+  position: absolute;
+  right: 20px;
+  top: 55px;
+  background: #fff;
+  border: 1px solid rgb(243, 242, 242);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 8px 16px;
+  z-index: 10;
+}
+
+.profile-dropdown p {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.profile-dropdown p:hover {
+  color: rgb(245, 104, 52);
 }
 
 /* sudo selectors */

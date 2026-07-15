@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 
 import GeneralContext from "./GeneralContext";
+import { API_URL, authHeader, logout } from "../utils/auth";
 
 import "./BuyActionWindow.css";
 
@@ -12,12 +13,24 @@ const BuyActionWindow = ({ uid }) => {
   const [stockPrice, setStockPrice] = useState(0.0);
 
   const handleBuyClick = () => {
-    axios.post("http://localhost:3002/newOrder", {
-      name: uid,
-      qty: stockQuantity,
-      price: stockPrice,
-      mode: "BUY",
-    });
+    axios
+      .post(
+        `${API_URL}/newOrder`,
+        {
+          name: uid,
+          qty: stockQuantity,
+          price: stockPrice,
+          mode: "BUY",
+        },
+        { headers: authHeader() }
+      )
+      .catch((err) => {
+        if (err.response && err.response.status === 401) {
+          logout();
+        } else {
+          console.error("Failed to place order:", err);
+        }
+      });
 
     GeneralContext.closeBuyWindow();
   };
